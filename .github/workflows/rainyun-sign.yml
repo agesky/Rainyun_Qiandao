@@ -2,12 +2,12 @@ name: Rainyun 自动签到
 
 on:
   schedule:
-    - cron: '0 2 * * *'  # UTC+8 12点执行
+    - cron: '03 2 * * *'  # UTC+8 12点执行
   workflow_dispatch:  # 允许手动触发
 
 jobs:
   sign-in:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       
@@ -147,7 +147,7 @@ jobs:
     name: Keepalive Workflow
     if: ${{ always() }}
     needs: sign-in
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       actions: write
     steps:
